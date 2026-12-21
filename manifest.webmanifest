@@ -1,0 +1,25 @@
+{
+  "name": "Indent Python",
+  "short_name": "Indent",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#141d2b",
+  "theme_color": "#141d2b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "indent-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "indent-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
