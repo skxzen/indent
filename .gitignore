@@ -1,0 +1,20 @@
+node_modules
+dist
+target
+.DS_Store
+.env*
+*.key
+*.pem
+.ui-review
+apps/web/public/python
+test-results
+dist-native
+/pack.json
+/artifacts
+
+# Local instructions and skills
+[Ss][Kk][Ii][Ll][Ll][Ss]/
+[Pp][Rr][Oo][Mm][Pp][Tt].[Mm][Dd]
+[Aa][Gg][Ee][Nn][Tt].[Mm][Dd]
+[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
+MASTER_PROMPT_INDENT.md

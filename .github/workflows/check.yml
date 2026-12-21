@@ -1,0 +1,25 @@
+name: Web and course
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    env:
+      VITE_PACK_KEY: ${{ vars.VITE_PACK_KEY }}
+      VITE_PACK_URL: ${{ vars.VITE_PACK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium --only-shell
+      - run: pnpm lint && pnpm typecheck && pnpm test && pnpm validate
+      - run: pnpm build
+      - run: pnpm runner && pnpm solutions
+      - run: pnpm e2e && node scripts/packs.mjs && pnpm journey
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist

@@ -1,0 +1,90 @@
+name: Desktop
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      signed:
+        type: boolean
+        description: Build signed updater packages (no publishing)
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    env:
+      VITE_PACK_KEY: ${{ vars.VITE_PACK_KEY }}
+      VITE_PACK_URL: ${{ vars.VITE_PACK_URL }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            platform: darwin-aarch64
+            bundles: app,dmg
+          - os: macos-15-intel
+            platform: darwin-x86_64
+            bundles: app,dmg
+          - os: windows-2022
+            platform: windows-x86_64
+            bundles: nsis
+          - os: ubuntu-24.04
+            platform: linux-x86_64
+            bundles: appimage,deb
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev patchelf libayatana-appindicator3-dev libssl-dev libxdo-dev libfuse2t64
+      - run: pnpm install --frozen-lockfile
+      - working-directory: apps/desktop/src-tauri
+        run: cargo test --locked --release
+      - working-directory: apps/desktop
+        if: ${{ !inputs.signed }}
+        run: |
+          pnpm exec tauri build --bundles ${{ matrix.bundles }}
+          node release.mjs collect ${{ matrix.platform }}
+      - working-directory: apps/desktop
+        if: inputs.signed
+        env:
+          INDENT_UPDATER_PUBLIC_KEY: ${{ vars.INDENT_UPDATER_PUBLIC_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          node release.mjs configure
+          pnpm exec tauri build --bundles ${{ matrix.bundles }} --config release/signed.json
+          node release.mjs collect ${{ matrix.platform }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.platform }}
+          path: apps/desktop/release/${{ matrix.platform }}-*
+          if-no-files-found: error
+      - if: inputs.signed
+        uses: actions/upload-artifact@v4
+        with:
+          name: metadata-${{ matrix.platform }}
+          path: apps/desktop/release/${{ matrix.platform }}.json
+          if-no-files-found: error
+  manifest:
+    if: inputs.signed
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: metadata-*
+          merge-multiple: true
+          path: apps/desktop/release
+      - working-directory: apps/desktop
+        run: node release.mjs manifest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: updater
+          path: apps/desktop/release/latest.json

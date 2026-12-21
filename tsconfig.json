@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "resolveJsonModule": true,
+    "types": ["vite/client", "node"],
+    "noEmit": true,
+    "noUnusedLocals": true
+  },
+  "include": [
+    "apps/web/*.tsx",
+    "apps/desktop/*.tsx",
+    "packages/**/*.ts",
+    "packages/**/*.tsx",
+    "scripts/*.ts"
+  ]
+}

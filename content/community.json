@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "version": "1.0.0",
+  "id": "community",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "modules": [
+    {
+      "id": "py1",
+      "title": {
+        "fr": "Les bases de Python",
+        "en": "Python basics"
+      },
+      "lessons": [
+        {
+          "id": "py1-1",
+          "title": {
+            "fr": "Premier affichage",
+            "en": "First output"
+          },
+          "intro": {
+            "fr": "print envoie un résultat dans la console. Entoure le texte de guillemets et place-le entre les parenthèses.",
+            "en": "print sends a result to the console. Put text in quotes inside the parentheses."
+          },
+          "example": "print('Salut !')",
+          "requires": [],
+          "project": false,
+          "exercises": [
+            {
+              "id": "py1-1-1",
+              "type": "single",
+              "prompt": {
+                "fr": "Quelle ligne affiche le mot lune ?",
+                "en": "Which line prints the word lune?"
+              },
+              "difficulty": 1,
+              "objective": {
+                "fr": "Premier affichage",
+                "en": "First output"
+              },
+              "starter": "",
+              "solution": "1",
+              "options": [
+                {
+                  "fr": "print(lune)",
+                  "en": "print(lune)"
+                },
+                {
+                  "fr": "print('lune')",
+                  "en": "print('lune')"
+                },
+                {
+                  "fr": "'print(lune)'",
+                  "en": "'print(lune)'"
+                }
+              ],
+              "hints": [
+                {
+                  "fr": "Cherche le texte entre guillemets.",
+                  "en": "Look for quoted text."
+                },
+                {
+                  "fr": "Sans guillemets, Python cherche une variable appelée lune.",
+                  "en": "Without quotes, Python looks for a variable named lune."
+                }
+              ],
+              "explanation": {
+                "fr": "Sans guillemets, Python cherche une variable appelée lune.",
+                "en": "Without quotes, Python looks for a variable named lune."
+              },
+              "tests": []
+            },
+            {
+              "id": "py1-1-2",
+              "type": "predict",
+              "prompt": {
+                "fr": "Que va afficher ce programme ?",
+                "en": "What will this program print?"
+              },
+              "difficulty": 1,
+              "objective": {
+                "fr": "Premier affichage",
+                "en": "First output"
+              },
+              "starter": "print('3 + 4')",
+              "solution": "3 + 4",
+              "options": [],
+              "hints": [
+                {
+                  "fr": "Localise les guillemets avant de calculer.",
+                  "en": "Locate the quotes before calculating."
+                },
+                {
+                  "fr": "Les guillemets conservent les caractères tels quels.",
+                  "en": "Quotes keep the characters as written."
+                }
+              ],
+              "explanation": {
+                "fr": "Les guillemets conservent les caractères tels quels.",
+                "en": "Quotes keep the characters as written."
+              },
+              "tests": []
+            },
+            {
+              "id": "py1-1-3",
+              "type": "gap",
+              "prompt": {
+                "fr": "Affiche le mot Bravo.",
+                "en": "Print the word Bravo."
+              },
+              "difficulty": 1,
+              "objective": {
+                "fr": "Premier affichage",
+                "en": "First output"
+              },
+              "starter": "___('Bravo')",
+              "solution": "print('Bravo')",
+              "options": [],
+              "hints": [
+                {
+                  "fr": "Il manque un nom de fonction.",
+                  "en": "A function name is missing."
+                },
+                {
+                  "fr": "La fonction vient avant la parenthèse ouvrante.",
+                  "en": "The function comes before the opening parenthesis."
+                }
+              ],
+              "explanation": {
+                "fr": "La fonction vient avant la parenthèse ouvrante.",
+                "en": "The function comes before the opening parenthesis."
+              },
+              "tests": [
+                {
+                  "input": [],
+                  "out": "Bravo"
+                }
+              ]
+            },
+            {
+              "id": "py1-1-4",
+              "type": "code",
+              "prompt": {
+                "fr": "Affiche Tic puis Tac sur deux lignes séparées.",
+                "en": "Print Tic and then Tac on separate lines."
+              },
+              "difficulty": 2,
+              "objective": {
+                "fr": "Premier affichage",
+                "en": "First output"
+              },
+              "starter": "# Python\n",
+              "solution": "print('Tic')\nprint('Tac')",
+              "options": [],
+              "hints": [
+                {
+                  "fr": "Essaie deux appels successifs.",
+                  "en": "Try two consecutive calls."
+                },
+                {
+                  "fr": "Chaque appel à print termine sa ligne par défaut.",
+                  "en": "Each call to print ends its line by default."
+                }
+              ],
+              "explanation": {
+                "fr": "Chaque appel à print termine sa ligne par défaut.",
+                "en": "Each call to print ends its line by default."
+              },
+              "tests": [
+                {
+                  "input": [],
+                  "out": "Tic\nTac"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

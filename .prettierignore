@@ -1,0 +1,6 @@
+skills
+apps/desktop/src-tauri
+apps/web/public
+packages/runner/frame.js
+**/dist*
+content
